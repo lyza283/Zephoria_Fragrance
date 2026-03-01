@@ -31,7 +31,7 @@ class UsersDataTable extends DataTable
                  return view('users.role', compact('row'));
              })
              ->addColumn('status', function ($row) {
-                 // Display the current status of the user
+                 // Display the current status of the user  
                  return view('users.status', compact('row'));
              })
              ->addColumn('action', function ($row) {

@@ -8,7 +8,7 @@
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'Romeros') }}</title>
+    <title>{{ config('app.name', 'Zephoria') }}</title>
 
     <!-- Fonts -->
     <link rel="dns-prefetch" href="//fonts.bunny.net">
@@ -25,12 +25,12 @@
 
     <style>
         :root {
-            --white: #FFFFFF;
-            --light-bg: #F7F7F7;
-            --teal-medium: #5C7C89;
-            --teal-dark: #1F4959;
-            --navy: #011425;
-            --dark-accent: #242424;
+            --white: #fff;
+            --light-bg: #FFF0F6;
+            --pink-medium: #FF69B4;
+            --pink-dark: #B8005C;
+            --pink-accent: #FFB6D5;
+            --dark-accent: #B8005C;
             --gold: #D0B78B;
         }
 
@@ -41,9 +41,9 @@
         }
 
         .navbar-light {
-            background-color: var(--navy);
+            background: linear-gradient(90deg, var(--pink-dark), var(--pink-medium));
             padding: 0.7rem 0;
-            border-bottom: 1px solid var(--teal-medium);
+            border-bottom: 1px solid var(--pink-accent);
         }
 
         .navbar-brand {
@@ -74,7 +74,7 @@
         }
 
         .nav-link:hover {
-            color: var(--teal-medium) !important;
+            color: var(--pink-medium) !important;
         }
 
         .d-flex.me-3 {
@@ -268,7 +268,7 @@
         <nav class="navbar navbar-expand-md navbar-light shadow-sm">
             <div class="container">
                 <a class="navbar-brand" href="{{ url('/') }}">
-                    <i class="bi bi-droplet"></i> ROMEROS
+                    <i class="bi bi-droplet"></i> ZEPHORIA
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="{{ __('Toggle navigation') }}">
                     <span class="navbar-toggler-icon"></span>
@@ -308,7 +308,7 @@
                         <li class="nav-item dropdown">
                             <a id="navbarDropdown" class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 <img src="{{ asset('storage/' . Auth::user()->profile_image) }}" alt="Profile Image" class="rounded-circle" width="40" height="40">
-                                <span class="ms-2">{{ Auth::user()->name }}</span>
+                                <span class="ms-2">Zephoria</span>
                             </a>
 
                             <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
@@ -363,7 +363,7 @@
             <div class="container">
                 <div class="row">
                     <div class="col-md-4 mb-4">
-                        <h5 class="footer-heading">ROMEROS</h5>
+                        <h5 class="footer-heading">ZEPHORIA</h5>
                         <p>Exquisite fragrances crafted with passion and precision. Discover your signature scent.</p>
                         <div class="mt-3">
                             <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
@@ -398,7 +398,7 @@
                 </div>
                 <div class="row mt-4">
                     <div class="col-12 text-center">
-                        <p class="mb-0">&copy; {{ date('Y') }} Romeros. All rights reserved.</p>
+                        <p class="mb-0">&copy; 2026 Zephoria. All rights reserved.</p>
                     </div>
                 </div>
             </div>

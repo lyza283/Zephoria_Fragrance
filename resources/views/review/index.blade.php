@@ -1,3 +1,33 @@
+<style>
+    .btn-primary {
+        background-color: #FF69B4 !important;
+        border-color: #FF69B4 !important;
+        color: #fff !important;
+    }
+    .btn-primary:hover, .btn-primary:focus {
+        background-color: #B8005C !important;
+        border-color: #B8005C !important;
+    }
+    .btn-danger {
+        background-color: #FF4F81 !important;
+        border-color: #FF4F81 !important;
+        color: #fff !important;
+    }
+    .btn-danger:hover, .btn-danger:focus {
+        background-color: #B8005C !important;
+        border-color: #B8005C !important;
+    }
+    .btn-warning {
+        background-color: #FFD1EC !important;
+        border-color: #FFD1EC !important;
+        color: #B8005C !important;
+    }
+    .btn-warning:hover, .btn-warning:focus {
+        background-color: #FF69B4 !important;
+        border-color: #FF69B4 !important;
+        color: #fff !important;
+    }
+</style>
 @extends('layouts.base')
 
 @section('content')

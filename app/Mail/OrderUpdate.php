@@ -52,7 +52,7 @@ class OrderUpdate extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            from: new Address('noreply@romeros.test', 'Romeros Fragrance'),
+            from: new Address('noreply@zephoria.test', 'Zephoria Fragrance'),
             subject: 'Your Order Status Has Been Updated'
         );
     }

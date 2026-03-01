@@ -134,7 +134,7 @@ class ReviewsDataTable extends DataTable
                 ->printable(false)
                 ->width(120)
                 ->addClass('text-center')
-                ->title('Actions'),
+                ->title(value: 'Actions'),
 
             Column::make('review_id')->title('Review ID'),
             Column::make('orderinfo_id')->title('Order ID'),

@@ -123,7 +123,7 @@ class UserController extends Controller
         }
     
         // Update password only if provided
-        if ($request->filled('password')) {
+        if ($request->filled(key: 'password')) {
             $user->password = Hash::make($request->password);
         }
     

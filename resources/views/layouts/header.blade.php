@@ -28,15 +28,15 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
 
     <style>
-        /* Elegant Teal-inspired Fragrance Theme */
+        /* Elegant Pink-inspired Fragrance Theme */
         :root {
-            --primary-dark: #1F4959;    /* Dark teal background */
-            --primary-medium: #5C7C89;  /* Medium teal */
-            --primary-light: #FFFFFF;   /* White */
-            --accent-dark: #011425;     /* Very dark navy */
-            --accent-light: #5C7C89;    /* Light teal/blue */
+            --primary-dark: #B8005C;    /* Dark pink background */
+            --primary-medium: #FF69B4;  /* Medium pink */
+            --primary-light: #FFF0F6;   /* Very light pink */
+            --accent-dark: #7A003C;     /* Deep magenta */
+            --accent-light: #FFB6D5;    /* Light pink */
             --text-light: #FFFFFF;      /* White text */
-            --text-dark: #1F4959;       /* Dark teal text */
+            --text-dark: #B8005C;       /* Dark pink text */
         }
         
         body {
@@ -48,7 +48,7 @@
         .navbar-light {
             background: linear-gradient(to right, var(--primary-dark), var(--accent-dark));
             padding: 0.8rem 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 182, 213, 0.2);
         }
 
         .navbar-brand {
@@ -85,7 +85,7 @@
         }
         
         .navbar-nav .nav-link:hover {
-            color: var(--accent-light);
+            color: var(--primary-medium);
         }
         
         .navbar-toggler {
@@ -104,11 +104,11 @@
             border: 1px solid var(--primary-medium);
             border-radius: 20px;
             font-size: 0.9rem;
-            background-color: rgba(255, 255, 255, 0.9);
+            background-color: #FFF0F6;
         }
         
         .form-control.me-2:focus {
-            box-shadow: 0 0 0 0.15rem rgba(92, 124, 137, 0.25);
+            box-shadow: 0 0 0 0.15rem rgba(255, 105, 180, 0.25);
             border-color: var(--primary-medium);
         }
 
@@ -137,7 +137,7 @@
         }
 
         .btn-outline-success {
-            color: var(--text-light);
+            color: var(--primary-dark);
             border-color: var(--primary-medium);
             border-radius: 20px;
             background-color: transparent;
@@ -151,7 +151,7 @@
         
         .dropdown-menu {
             border: none;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.08);
             border-radius: 10px;
             background-color: var(--primary-dark);
         }
@@ -168,7 +168,7 @@
         }
         
         .badge {
-            background-color: var(--accent-light) !important;
+            background-color: var(--primary-medium) !important;
             color: var(--text-light) !important;
         }
         
@@ -206,7 +206,7 @@
             border: none;
             border-radius: 15px;
             overflow: hidden;
-            box-shadow: 0 5px 15px rgba(31, 73, 89, 0.1);
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.08);
             transition: transform 0.3s ease;
         }
         
@@ -237,7 +237,7 @@
         }
         
         footer a {
-            color: var(--accent-light);
+            color: var(--primary-medium);
             text-decoration: none;
         }
         
@@ -282,7 +282,7 @@
         <nav class="navbar navbar-expand-md navbar-light shadow-sm">
             <div class="container">
                 <a class="navbar-brand" href="{{ url('/') }}">
-                    <i class="bi bi-droplet-fill"></i> Romeros Fragrance
+                    <i class="bi bi-droplet-fill"></i> Zephoria Fragrance
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="{{ __('Toggle navigation') }}">
                     <span class="navbar-toggler-icon"></span>
@@ -368,7 +368,7 @@
             <div class="container">
                 <div class="row">
                     <div class="col-md-4 mb-4">
-                        <h5>Romeros Fragrance</h5>
+                        <h5>Zephoria Fragrance</h5>
                         <p>Discover the art of fragrance with our exquisite collections crafted with passion and precision.</p>
                     </div>
                     <div class="col-md-2 mb-4">
@@ -409,7 +409,7 @@
                 <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
                 <div class="row">
                     <div class="col-md-6 mb-3 mb-md-0">
-                        <p class="mb-0">&copy; 2025 Romeros Fragrance. All rights reserved.</p>
+                        <p class="mb-0">&copy; 2026 Zephoria Fragrance. All rights reserved.</p>
                     </div>
                     <div class="col-md-6 text-md-end">
                         <a href="#" class="me-3">Privacy Policy</a>

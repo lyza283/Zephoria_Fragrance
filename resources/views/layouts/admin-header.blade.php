@@ -23,13 +23,13 @@
 
     <style>
         :root {
-            --primary-color: #1f4959; /* Dark teal color from image */
-            --secondary-color: #5c7c89; /* Medium teal color */
-            --accent-color: #ffffff; /* White text for contrast */
-            --background-color: #e6f0f5; /* Light teal background */
-            --light-accent: #c4d7e0; /* Light blue-gray for highlights */
-            --dark-accent: #242424; /* Dark gray from the image */
-            --neutral-color: #f0f4f6; /* Very light teal for cards */
+            --primary-color: #B8005C; /* Dark pink */
+            --secondary-color: #FF69B4; /* Medium pink */
+            --accent-color: #fff; /* White text for contrast */
+            --background-color: #FFF0F6; /* Light pink background */
+            --light-accent: #FFB6D5; /* Light pink for highlights */
+            --dark-accent: #B8005C; /* Dark pink for text */
+            --neutral-color: #FFD1EC; /* Very light pink for cards */
         }
 
         body {
@@ -50,8 +50,8 @@
 
         .navbar-dark {
             background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid var(--light-accent);
+            box-shadow: 0 2px 10px rgba(184, 0, 92, 0.08);
         }
 
         .navbar-dark .navbar-brand {
@@ -64,7 +64,7 @@
         }
 
         .navbar-dark .navbar-brand:hover {
-            color: var(--light-accent);
+            color: var(--secondary-color);
         }
 
         .navbar-dark .nav-link {
@@ -73,7 +73,7 @@
         }
 
         .navbar-dark .nav-link:hover {
-            color: var(--light-accent);
+            color: var(--secondary-color);
         }
 
         /* Top Menu Styling */
@@ -174,14 +174,14 @@
         
         /* Button Styling */
         .btn-primary {
-            background-color: var(--primary-color);
-            border-color: var(--primary-color);
-            color: var(--accent-color);
+            background-color: #FF69B4;
+            border-color: #FF69B4;
+            color: #fff;
         }
         
         .btn-primary:hover, .btn-primary:focus {
-            background-color: var(--secondary-color);
-            border-color: var(--secondary-color);
+            background-color: #B8005C;
+            border-color: #B8005C;
         }
         
         .btn-outline-primary {
@@ -247,8 +247,7 @@
     <nav class="navbar navbar-dark fixed-top px-3">
         <div class="container-fluid d-flex justify-content-between">
             <a class="navbar-brand" href="#">
-                <img src="/storage/romeros(logo).png" alt="Romeros Fragrance Logo" style="height: 40px; width: auto;">
-                Romeros Fragrance Admin
+                Zephoria Fragrance Admin
             </a>
 
             <div class="d-flex align-items-center">

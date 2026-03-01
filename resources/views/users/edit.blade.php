@@ -1,3 +1,23 @@
+<style>
+    .btn-primary {
+        background-color: #FF69B4 !important;
+        border-color: #FF69B4 !important;
+        color: #fff !important;
+    }
+    .btn-primary:hover, .btn-primary:focus {
+        background-color: #B8005C !important;
+        border-color: #B8005C !important;
+    }
+    .btn-danger {
+        background-color: #FF4F81 !important;
+        border-color: #FF4F81 !important;
+        color: #fff !important;
+    }
+    .btn-danger:hover, .btn-danger:focus {
+        background-color: #B8005C !important;
+        border-color: #B8005C !important;
+    }
+</style>
 @extends('layouts.base')
 
 

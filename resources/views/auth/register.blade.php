@@ -3,8 +3,8 @@
 @section('content')
 <div class="container" style="padding-top: 3rem;">
     <div class="col-md-8 mx-auto">
-        <div class="card shadow-lg border-0 rounded-4" style="background-color: #FFFFFF;">
-            <div class="card-header text-center" style="background: linear-gradient(135deg, #1F4959 0%, #011425 100%); color: #FFFFFF; font-weight: bold; font-size: 1.5rem;">
+        <div class="card shadow-lg border-0 rounded-4" style="background-color: #FFF0F6;">
+            <div class="card-header text-center" style="background: linear-gradient(135deg, #FF69B4 0%, #B8005C 100%); color: #fff; font-weight: bold; font-size: 1.5rem;">
                 {{ __('Register') }}
             </div>
 
@@ -14,17 +14,17 @@
 
                     <!-- Step 1: Account Information -->
                     <div id="step1">
-                        <h5 class="mb-4" style="color: #1F4959;">Account Information</h5>
+                        <h5 class="mb-4" style="color: #B8005C;">Account Information</h5>
                         
                         <!-- Email -->
                         <div class="row mb-3">
-                            <label for="email" class="col-md-4 col-form-label text-md-end" style="color: #242424;">{{ __('Email') }}</label>
+                            <label for="email" class="col-md-4 col-form-label text-md-end" style="color: #B8005C;">{{ __('Email') }}</label>
                             <div class="col-md-6">
                                 <div class="input-group">
-                                    <span class="input-group-text" style="background-color: #5C7C89; border-color: #5C7C89;">
+                                    <span class="input-group-text" style="background-color: #FFD1EC; border-color: #FF69B4; color: #B8005C;">
                                         <i class="fas fa-envelope text-white"></i>
                                     </span>
-                                    <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autofocus style="border-color: #5C7C89;">
+                                    <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autofocus style="border-color: #FF69B4;">
                                 </div>
                                 @error('email')
                                     <span class="invalid-feedback" role="alert"><strong>{{ $message }}</strong></span>
@@ -34,13 +34,13 @@
 
                         <!-- Password -->
                         <div class="row mb-3">
-                            <label for="password" class="col-md-4 col-form-label text-md-end" style="color: #242424;">{{ __('Password') }}</label>
+                            <label for="password" class="col-md-4 col-form-label text-md-end" style="color: #B8005C;">{{ __('Password') }}</label>
                             <div class="col-md-6">
                                 <div class="input-group">
-                                    <span class="input-group-text" style="background-color: #5C7C89; border-color: #5C7C89;">
+                                    <span class="input-group-text" style="background-color: #FFD1EC; border-color: #FF69B4; color: #B8005C;">
                                         <i class="fas fa-lock text-white"></i>
                                     </span>
-                                    <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" required style="border-color: #5C7C89;">
+                                    <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" required style="border-color: #FF69B4;">
                                 </div>
                                 @error('password')
                                     <span class="invalid-feedback" role="alert"><strong>{{ $message }}</strong></span>
@@ -50,20 +50,20 @@
 
                         <!-- Confirm Password -->
                         <div class="row mb-3">
-                            <label for="password-confirm" class="col-md-4 col-form-label text-md-end" style="color: #242424;">{{ __('Confirm Password') }}</label>
+                            <label for="password-confirm" class="col-md-4 col-form-label text-md-end" style="color: #B8005C;">{{ __('Confirm Password') }}</label>
                             <div class="col-md-6">
                                 <div class="input-group">
-                                    <span class="input-group-text" style="background-color: #5C7C89; border-color: #5C7C89;">
+                                    <span class="input-group-text" style="background-color: #FFD1EC; border-color: #FF69B4; color: #B8005C;">
                                         <i class="fas fa-check-circle text-white"></i>
                                     </span>
-                                    <input id="password-confirm" type="password" class="form-control" name="password_confirmation" required style="border-color: #5C7C89;">
+                                    <input id="password-confirm" type="password" class="form-control" name="password_confirmation" required style="border-color: #FF69B4;">
                                 </div>
                             </div>
                         </div>
 
                         <div class="row mb-0">
                             <div class="col-md-6 offset-md-4">
-                                <button type="button" class="btn w-100 text-white" style="background-color: #1F4959; border-color: #1F4959;" onclick="nextStep()">
+                                <button type="button" class="btn w-100 text-white" style="background-color: #FF69B4; border-color: #FF69B4;" onclick="nextStep()">
                                     Continue <i class="bi bi-arrow-right"></i>
                                 </button>
                             </div>
@@ -72,11 +72,11 @@
 
                     <!-- Step 2: Personal Information -->
                     <div id="step2" style="display: none;">
-                        <h5 class="mb-4" style="color: #1F4959;">Personal Information</h5>
+                        <h5 class="mb-4" style="color: #B8005C;">Personal Information</h5>
                         
                         <!-- Profile Image -->
                         <div class="row mb-3">
-                            <label for="profile_image" class="col-md-4 col-form-label text-md-end" style="color: #242424;">
+                            <label for="profile_image" class="col-md-4 col-form-label text-md-end" style="color: #B8005C;">
                                 <i class="bi bi-person-circle"></i> {{ __('Profile Image') }}
                             </label>
                             <div class="col-md-6">

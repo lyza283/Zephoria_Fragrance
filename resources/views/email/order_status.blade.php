@@ -77,7 +77,7 @@
         <p>If you have any questions or need further assistance, feel free to contact us at any time.</p>
 
         <p style="margin-top: 40px;">Warm regards,</p>
-        <p><strong>ROMEROS</strong></p>
+        <p><strong>ZEPHORIA</strong></p>
     </div>
 </body>
 

@@ -1,12 +1,12 @@
 @extends('layouts.base')
 
-@section('title', 'Romeros Fragrance')
+@section('title', 'Zephoria Fragrance')
 
 @section('body')
 <!-- Hero Section -->
 <section class="hero py-5">
     <div class="container text-center">
-        <h1 class="brand-title">Romeros Fragrance</h1>
+        <h1 class="brand-title">Zephoria Fragrance</h1>
         <p class="brand-tagline">Discover your signature scent</p>
     </div>
 </section>
@@ -209,7 +209,7 @@ body {
 
 /* Hero Section */
 .hero {
-    background: linear-gradient(160deg, #FFFFFF 0%, #5C7C89 100%);
+    background: linear-gradient(160deg, #FFFFFF 0%, #895c6c 100%);
     border-radius: 0 0 50px 50px;
     margin-bottom: 40px;
     padding: 60px 0;
@@ -218,7 +218,7 @@ body {
 
 .brand-title {
     font-family: 'Playfair Display', serif;
-    color: #1F4959;
+    color: #e0248f;
     font-size: 2.5rem;
     letter-spacing: 1px;
     margin-bottom: 15px;
@@ -226,7 +226,7 @@ body {
 }
 
 .brand-tagline {
-    color: #5C7C89;
+    color: #d45e93;
     font-weight: 300;
     font-size: 1.2rem;
     letter-spacing: 0.5px;
@@ -296,9 +296,10 @@ body {
 }
 
 /* Buttons */
+
 .btn-primary {
-    background-color: #1F4959;
-    border-color: #1F4959;
+    background-color: #FF69B4;
+    border-color: #FF69B4;
     color: white;
     font-size: 0.85rem;
     padding: 10px 20px;
@@ -310,9 +311,9 @@ body {
 }
 
 .btn-primary:hover, .btn-primary:focus {
-    background-color: #011425;
-    border-color: #011425;
-    box-shadow: 0 5px 15px rgba(1, 20, 37, 0.4);
+    background-color: #B8005C;
+    border-color: #B8005C;
+    box-shadow: 0 5px 15px rgba(184, 0, 92, 0.25);
     transform: translateY(-2px);
 }
 

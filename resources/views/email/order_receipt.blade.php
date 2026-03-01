@@ -8,7 +8,7 @@
 
 <body style="font-family: Arial, sans-serif; background-color: #f9f9f9; padding: 20px;">
     <div style="max-width: 700px; margin: 0 auto; background-color: #ffffff; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
-        <h2 style="color: #333;">We appreciate your purchased item here at Romeros' Fragrance!</h2>
+        <h2 style="color: #333;">We appreciate your purchased item here at Zephoria Fragrance!</h2>
 
         <p><strong>Order ID:</strong> {{ $order->orderinfo_id }}</p>
         <p><strong>Order Date:</strong> {{ $order->date_placed }}</p>
@@ -52,7 +52,7 @@
         <h2 style="color:rgb(0, 20, 119);">Grand Total: ₱{{ $orderTotal }}</h2>
 
         <p style="margin-top: 30px;">If you have any questions, feel free to contact us.</p>
-        <p>Romeros</p>
+        <p>Zephoria</p>
     </div>
 </body>
 

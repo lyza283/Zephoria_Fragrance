@@ -56,8 +56,8 @@ class OrderMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            from: new Address('noreply@romeros.test', 'Romeros Fragrance'),
-            subject: 'Your Order Receipt from Romeros Fragrance',
+            from: new Address('noreply@zephoria.test', 'Zephoria Fragrance'),
+            subject: 'Your Order Receipt from Zephoria Fragrance',
         );
     }
 

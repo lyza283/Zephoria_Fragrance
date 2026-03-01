@@ -1,3 +1,14 @@
+<style>
+    .btn-primary, .bg-primary {
+        background-color: #FF69B4 !important;
+        border-color: #FF69B4 !important;
+        color: #fff !important;
+    }
+    .btn-primary:hover, .btn-primary:focus, .bg-primary:hover {
+        background-color: #B8005C !important;
+        border-color: #B8005C !important;
+    }
+</style>
 @extends('layouts.base')
 
 @section('body')
@@ -7,7 +18,7 @@
         <!-- Main Content Area -->
         <div class="container-fluid py-4 px-4">
             <div class="d-flex justify-content-between align-items-center mb-4">
-                <h1 class="h3 mb-0 fw-bold">Romeros Dashboard Overview</h1>
+                <h1 class="h3 mb-0 fw-bold">Zephoria Dashboard Overview</h1>
     
             </div>
 
