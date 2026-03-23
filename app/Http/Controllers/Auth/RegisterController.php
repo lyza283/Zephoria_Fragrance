@@ -71,26 +71,30 @@ class RegisterController extends Controller
      */
     protected function create(array $data)
     {
-        $fullName = $data['fname'] . ' ' . $data['lname'];
+       $fullName = $data['fname'] . ' ' . $data['lname'];
 
-        if (request()->hasFile('profile_image')) {
-            $path = Storage::putFileAs(
-                'public/images',
-                request()->file('profile_image'),
-                request()->file('profile_image')->hashName()
-            );
-            $profileImage = str_replace('public/', '', $path); // Adjust path for access
-        }
-    
-        // Create User
-        $user = User::create([
-            'name' => $fullName,
-            'email' => $data['email'],
-            'password' => Hash::make($data['password']),
-            'role' => 'user', // Assign default role
-            'profile_image' => $profileImage, // Store image path if exists
-        ]);
+// default image first
+$profileImage = 'images/default.png';
 
+if (request()->hasFile('profile_image')) {
+
+    $path = Storage::putFileAs(
+        'public/images',
+        request()->file('profile_image'),
+        request()->file('profile_image')->hashName()
+    );
+
+    $profileImage = str_replace('public/', '', $path);
+}
+
+// Create User
+$user = User::create([
+    'name' => $fullName,
+    'email' => $data['email'],
+    'password' => Hash::make($data['password']),
+    'role' => 'user',
+    'profile_image' => $profileImage,
+]);
         Customer::create([
             'user_id' => $user->id,
             'title' => $data['title'],

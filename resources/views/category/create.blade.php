@@ -18,11 +18,11 @@ use Collective\Html\FormFacade as Form;
                     <!-- Category Description -->
                     <div class="mb-3">
                         {!! Form::label('description', 'Category', ['class' => 'form-label fw-bold']) !!}
-                        {!! Form::text('description', null, [
+                        {!! Form::select('description', ['male' => 'Male', 'female' => 'Female'], null, [
                             'class' => 'form-control',
                             'id' => 'description',
                             'required' => true,
-                            'placeholder' => 'Enter Category',
+                            'placeholder' => 'Select Category',
                         ]) !!}
                         @error('description')
                         <div class="alert alert-danger mt-2">{{ $message }}</div>

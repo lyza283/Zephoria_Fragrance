@@ -41,19 +41,27 @@ class LoginController extends Controller
     }
 
     protected function authenticated(Request $request, $user)
-{
-    if ($user->status !== 'Active') {
-        Auth::logout();
+    {
+        if ($user->status !== 'Active') {
+            Auth::logout();
+            return redirect()->route('login')->withErrors([
+                'email' => 'Your account has been deactivated. Please contact support.',
+            ]);
+        }
 
-        return redirect()->route('login')->withErrors([
-            'email' => 'Your account has been deactivated. Please contact support.',
-        ]);
+
+        // Allow admin to bypass email verification
+        if ($user->role !== 'Admin' && !$user->hasVerifiedEmail()) {
+            Auth::logout();
+            return redirect()->route('login')->withErrors([
+                'email' => 'You need to verify your email address before logging in.'
+            ]);
+        }
+
+        if ($user->role === 'Admin') {
+            return redirect()->route('dashboard.index');
+        }
+
+        return redirect()->intended('/'); // For regular users, redirect to home
     }
-
-    if ($user->role === 'Admin') {
-        return redirect()->route('dashboard.index');
-    }
-
-    return redirect()->intended('/'); // For regular users, redirect to home
-}
 }

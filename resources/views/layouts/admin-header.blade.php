@@ -46,6 +46,10 @@
             font-weight: 700;
             font-size: 1.5rem;
             letter-spacing: 0.5px;
+            position: relative;
+            left: 0;
+            right: 0;
+            text-align: center;
         }
 
         .navbar-dark {
@@ -245,20 +249,15 @@
 <body>
     <!-- Top Brand Navbar -->
     <nav class="navbar navbar-dark fixed-top px-3">
-        <div class="container-fluid d-flex justify-content-between">
-            <a class="navbar-brand" href="#">
-                Zephoria Fragrance Admin
-            </a>
-
-            <div class="d-flex align-items-center">
+        <div class="container-fluid position-relative">
+            <div class="position-absolute start-0 d-flex align-items-center" style="height: 100%;">
                 <div class="dropdown">
                     <a id="navbarDropdown" class="nav-link dropdown-toggle d-flex align-items-center" href="#"
                         role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        <img src="{{ asset('storage/' . Auth::user()->profile_image) }}" alt="Profile Image"
-                            class="rounded-circle" width="40" height="40">
+                        <img src="{{ Auth::user()->profile_image ? asset('storage/' . Auth::user()->profile_image) : 'https://ui-avatars.com/api/?name=' . urlencode(Auth::user()->name) . '&background=random' }}"
+                             alt="Profile Image" class="rounded-circle" width="40" height="40">
                         <span class="ms-2">{{ Auth::user()->name }}</span>
                     </a>
-
                     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
                         <li>
                             <a class="dropdown-item" href="{{ route('profile.edit') }}">
@@ -276,6 +275,11 @@
                         </li>
                     </ul>
                 </div>
+            </div>
+            <div class="d-flex justify-content-center w-100">
+                <a class="navbar-brand mx-auto" href="#">
+                    Zephoria Fragrance Admin
+                </a>
             </div>
         </div>
     </nav>

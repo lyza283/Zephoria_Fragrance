@@ -29,17 +29,17 @@ use App\Models\Category;
 
 Route::get('/', [ItemController::class, 'getItems'])->name('getItems');
 Route::get('add-to-cart/{id}', [ItemController::class, 'addToCart'])
-    ->name('addToCart')  // Add the name here
-    ->middleware('auth');
+    ->name('addToCart')
+    ->middleware(['bypass.admin', 'auth']);
 
-Route::get('/shopping-cart', [ItemController::class, 'getCart'])->name('getCart')->middleware('auth');;
+Route::get('/shopping-cart', [ItemController::class, 'getCart'])->name('getCart')->middleware(['bypass.admin', 'auth']);
 
 Route::post('/cart/update/{id}', [ItemController::class, 'updateCart'])->name('updateCart');
 Route::get('/cart/remove/{id}', [ItemController::class, 'removeItem'])->name('removeItem');
 
 Route::post('/checkout', [ItemController::class, 'postCheckout'])->name('checkout');
 
-Route::prefix('admin')->middleware(['auth', 'admin'])->group(function ()  {
+Route::prefix('admin')->middleware(['bypass.admin', 'auth', 'admin'])->group(function ()  {
     Route::post('/items/restore/{id}', [ItemController::class, 'restore'])->name('items.restore');
     Route::post('/items-import', [ItemController::class, 'import'])->name('item.import');
     Route::get('/items/{item}/edit', [ItemController::class, 'edit'])->name('items.edit');
@@ -71,7 +71,7 @@ Route::prefix('admin')->middleware(['auth', 'admin'])->group(function ()  {
 Route::get('/shop', [ItemController::class, 'getItems'])->name('shop.index');
 Route::get('/items/{item}', [ItemController::class, 'show'])->name('item.show');
 
-Route::get('/my-orders', [OrderController::class, 'myOrders'])->middleware('auth')->name('orders.my');
+Route::get('/my-orders', [OrderController::class, 'myOrders'])->middleware(['bypass.admin', 'auth'])->name('orders.my');
 Route::put('/orders/{order}/cancel', [OrderController::class, 'cancel'])->name('orders.cancel');
 Route::get('/orders/{order}/review', [ReviewController::class, 'addReview'])->name('orders.review');
 
@@ -83,9 +83,9 @@ Route::delete('/reviews/{id}', [ReviewController::class, 'destroy'])->name('revi
 Route::post('/reviews/restore/{id}', [ReviewController::class, 'restore'])->name('reviews.restore');
 
 
-Route::get('/profile/edit', [UserController::class, 'edit'])->name('profile.edit')->middleware('auth');
-Route::put('/profile/update', [UserController::class, 'updateProfile'])->name('profile.update')->middleware('auth');
-Route::put('/profile/security', [UserController::class, 'updateSecurity'])->name('profile.security')->middleware('auth');
+Route::get('/profile/edit', [UserController::class, 'edit'])->name('profile.edit')->middleware(['bypass.admin', 'auth']);
+Route::put('/profile/update', [UserController::class, 'updateProfile'])->name('profile.update')->middleware(['bypass.admin', 'auth']);
+Route::put('/profile/security', [UserController::class, 'updateSecurity'])->name('profile.security')->middleware(['bypass.admin', 'auth']);
 Route::get('/logout', [UserController::class, 'logout'])->name('user.logout');
 
 Route::get('/dashboard',[DashboardController::class, 'index'])->name('dashboard.index');
@@ -97,6 +97,6 @@ Auth::routes([
 
 Route::get('/email/verify', function () {
     return view('auth.verify');
-})->middleware('auth')->name('verification.notice');
+})->middleware(['bypass.admin', 'auth'])->name('verification.notice');
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home')->middleware('verified');

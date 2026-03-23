@@ -66,7 +66,17 @@ class UserController extends Controller
     {
 
         $user = User::find(Auth::id());
-        $customer = Customer::where('user_id', $user->id)->firstOrFail();
+$customer = Customer::firstOrCreate(
+    ['user_id' => $user->id],
+    [
+        'title' => '',
+        'fname' => '',
+        'lname' => '',
+        'addressline' => '',
+        'town' => '',
+        'phone' => ''
+    ]
+);
 
     
         $request->validate([
@@ -85,6 +95,10 @@ class UserController extends Controller
         if ($request->hasFile('profile_image')) {
             $path = $request->file('profile_image')->store('public/images');
             $user->profile_image = str_replace('public/', '', $path);
+        } else if (empty($user->profile_image)) {
+            $user->profile_image = 'default.png';
+            // Add a warning message to the session
+            session()->flash('warning', 'No profile image was provided. A default image has been set.');
         }
     
         // Update User model

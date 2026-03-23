@@ -65,7 +65,7 @@ class OrdersDataTable extends DataTable
         'o.date_delivered',
         'o.status',
         's.rate',
-        DB::raw("SUM((ol.quantity * i.sell_price)+s.rate) as total")
+        DB::raw("SUM(ol.quantity * i.sell_price) + s.rate as total")
     )
     ->groupBy(
         'o.orderinfo_id',

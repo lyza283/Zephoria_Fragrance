@@ -113,7 +113,6 @@ class ItemController extends Controller
      */
     public function show($id)
     {
-        $item = Item::find($id);
         $item = DB::table('item')
             ->join('category', 'item.category_id', '=', 'category.category_id')
             ->where('item.item_id', $id)
@@ -127,12 +126,14 @@ class ItemController extends Controller
         $reviews = DB::table('reviews')
             ->join('customer', 'reviews.customer_id', '=', 'customer.customer_id')
             ->where('reviews.item_id', $id)
+            ->whereNull('reviews.deleted_at')
             ->select('reviews.*', DB::raw("CONCAT(customer.fname, ' ', customer.lname) as customer_name"))
             ->latest()
             ->get();
     
+        $visibleReviewIds = $reviews->pluck('review_id');
         $reviewMedia = DB::table('review_images')
-            ->whereIn('review_id', $reviews->pluck('review_id'))
+            ->whereIn('review_id', $visibleReviewIds)
             ->get()
             ->groupBy('review_id');
     
@@ -202,7 +203,7 @@ class ItemController extends Controller
         if ($request->hasFile('images')) {
             foreach ($request->file('images') as $image) {
                 $path = $image->store('public/images');
-                \App\Models\ItemImage::create([
+                ItemImage::create([
                     'item_id' => $item->item_id,
                     'image_path' => $path
                 ]);
@@ -288,6 +289,7 @@ class ItemController extends Controller
 
         $reviews = DB::table('reviews')
             ->join('customer', 'reviews.customer_id', '=', 'customer.customer_id')
+            ->whereNull('reviews.deleted_at')
             ->select(
                 'reviews.*',
                 DB::raw("CONCAT(customer.fname, ' ', customer.lname) as customer_name")

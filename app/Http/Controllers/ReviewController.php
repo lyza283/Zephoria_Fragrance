@@ -41,14 +41,15 @@ class ReviewController extends Controller
             ->select('item.item_id', 'item.item_name')
             ->get();
 
+        $itemIds = $items->pluck('item_id');
+        $itemImages = DB::table('item_images')
+            ->whereIn('item_id', $itemIds)
+            ->get()
+            ->groupBy('item_id');
+
         foreach ($items as $item) {
-            $item->images = DB::table('item_images')
-                ->where('item_id', $item->item_id)
-                ->pluck('image_path');
+            $item->images = $itemImages->get($item->item_id, collect())->pluck('image_path');
         }
-
-
-
 
         return view('review.create', compact('order', 'items'));
     }

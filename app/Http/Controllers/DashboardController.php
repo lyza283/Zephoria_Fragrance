@@ -10,6 +10,7 @@ use App\DataTables\UsersDataTable;
 use App\Charts\CustomerChart;
 use App\Charts\SalesChart;
 use App\DataTables\ReviewsDataTable;
+use App\DataTables\TrashedReviewsDataTable;
 use Illuminate\Support\Facades\DB;
 use App\Models\Order;
 use App\Models\User;
@@ -184,5 +185,10 @@ class DashboardController extends Controller
     public function getCategories(CategoriesDataTable $dataTable)
     {
         return $dataTable->render('dashboard.categories');
+    }
+
+    public function getTrashedReviews(TrashedReviewsDataTable $dataTable)
+    {
+        return $dataTable->render('dashboard.trashed-reviews');
     }
 }

@@ -177,6 +177,29 @@ class OrderController extends Controller
 
         $statusCounts['all'] = array_sum($statusCounts);
 
+        $orderIds = $orders->pluck('orderinfo_id');
+        $orderItems = DB::table('orderline as ol')
+            ->join('item as i', 'ol.item_id', '=', 'i.item_id')
+            ->whereIn('ol.orderinfo_id', $orderIds)
+            ->select('ol.orderinfo_id', 'i.item_id', 'i.item_name', 'i.description', 'ol.quantity', 'i.sell_price')
+            ->get();
+
+        $itemIds = $orderItems->pluck('item_id')->unique();
+
+        $itemImages = DB::table('item_images')
+            ->whereIn('item_id', $itemIds)
+            ->whereNull('deleted_at')
+            ->select('item_id', 'image_path')
+            ->get()
+            ->groupBy('item_id');
+
+        $orderItems->each(function ($item) use ($itemImages) {
+            $imagesForItem = $itemImages->get($item->item_id);
+            $item->image_path = $imagesForItem ? $imagesForItem->first()->image_path : null;
+        });
+
+        $groupedItems = $orderItems->groupBy('orderinfo_id');
+
         foreach ($orders as $order) {
             if (!isset($order->shipping_method)) {
                 $order->shipping_method = 'Standard Shipping';
@@ -185,35 +208,7 @@ class OrderController extends Controller
                 $order->shipping_rate = 0;
             }
 
-            // Get order items
-            $orderItems = DB::table('orderline as ol')
-                ->join('item as i', 'ol.item_id', '=', 'i.item_id')
-                ->where('ol.orderinfo_id', $order->orderinfo_id)
-                ->select(
-                    'i.item_id',
-                    'i.item_name',
-                    'i.description',
-                    'ol.quantity',
-                    'i.sell_price'
-                )
-                ->get();
-
-            $itemsWithImages = collect();
-
-            foreach ($orderItems as $item) {
-                // Get the first available image for each item
-                $image = DB::table('item_images')
-                    ->where('item_id', $item->item_id)
-                    ->whereNull('deleted_at')
-                    ->select('image_path')
-                    ->first();
-
-                $item->image_path = $image ? $image->image_path : null;
-
-                $itemsWithImages->push($item);
-            }
-
-            $order->items = $itemsWithImages;
+            $order->items = $groupedItems->get($order->orderinfo_id, collect());
 
             $order->subtotal = $order->items->sum(function ($item) {
                 return $item->sell_price * $item->quantity;

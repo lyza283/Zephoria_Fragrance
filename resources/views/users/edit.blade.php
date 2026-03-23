@@ -56,37 +56,37 @@
                             <!-- Title -->
                             <div class="mb-3">
                                 <label class="form-label">Title</label>
-                                <input type="text" class="form-control" name="title" value="{{ old('title', $customer->title) }}" required>
+                                <input type="text" class="form-control" name="title" value="{{ old('title', $customer->title ?? '') }}" required>
                             </div>
 
                             <!-- First Name -->
                             <div class="mb-3">
                                 <label class="form-label">First Name</label>
-                                <input type="text" class="form-control" name="fname" value="{{ old('fname', $customer->fname) }}" required>
+                                <input type="text" class="form-control" name="fname" value="{{ old('fname', optional($customer)->fname) }}" required>
                             </div>
 
                             <!-- Last Name -->
                             <div class="mb-3">
                                 <label class="form-label">Last Name</label>
-                                <input type="text" class="form-control" name="lname" value="{{ old('lname', $customer->lname) }}" required>
+                                <input type="text" class="form-control" name="lname" value="{{ old('lname', optional($customer)->lname) }}" required>
                             </div>
 
                             <!-- Address -->
                             <div class="mb-3">
                                 <label class="form-label">Address</label>
-                                <input type="text" class="form-control" name="address" value="{{ old('address', $customer->addressline) }}" required>
+                                <input type="text" class="form-control" name="address" value="{{ old('address', optional($customer)->addressline) }}" required>
                             </div>
 
                             <!-- Town -->
                             <div class="mb-3">
                                 <label class="form-label">Town</label>
-                                <input type="text" class="form-control" name="town" value="{{ old('town', $customer->town) }}" required>
+                                <input type="text" class="form-control" name="town" value="{{ old('town', optional($customer)->town) }}" required>
                             </div>
 
                             <!-- Phone -->
                             <div class="mb-3">
                                 <label class="form-label">Phone</label>
-                                <input type="text" class="form-control" name="phone" value="{{ old('phone', $customer->phone) }}" required>
+                                <input type="text" class="form-control" name="phone" value="{{ old('phone', optional($customer)->phone) }}" required>
                             </div>
 
                             <button type="submit" class="btn btn-primary">Update Profile</button>
